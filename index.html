@@ -267,6 +267,49 @@
     .project-card:hover .phone-mockup.main  { left: 50%; transform: translateX(-50%);     opacity: 1; width: 118px; top: 0; }
     .project-card:hover .phone-mockup.right { right: 0;  top: 0; transform: rotate(0deg); opacity: 1; width: 118px; }
 
+    .phone-mockup .kb-scroll{position:absolute;inset:0;border-radius:16px;background:#fff url("kbeauty/mobile-scroll.jpg") center top/100% auto no-repeat;transition:opacity .35s ease}
+    .project-card:hover .phone-mockup .kb-scroll{animation:kbScroll 16s ease-in-out .4s infinite alternate}
+    @keyframes kbScroll{from{background-position:center 0%}to{background-position:center 100%}}
+    .phone-mockup.framed{background:#1c1c1e;border:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+    .phone-mockup.framed .still,.phone-mockup.framed .kb-scroll{inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);border-radius:14px}
+    .phone-mockup.framed::after{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:28%;height:7px;border-radius:999px;background:#1c1c1e;z-index:4}
+    .phone-mockup.framed:has(.kb-scroll)::after{top:6px}
+    @media (max-width:768px){.phone-mockup.framed .still,.phone-mockup.framed .kb-scroll{inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);border-radius:10px}.phone-mockup.framed::after{top:4px;height:4px}}
+    @media (hover: none), (max-width: 768px) {
+      .project-card.in-view .phone-mockup .vid   { opacity: 1; }
+      .project-card.in-view .phone-mockup .still { opacity: 0; }
+      .project-card.in-view .phone-mockup .kb-scroll { animation: kbScroll 16s ease-in-out .4s infinite alternate; }
+      .project-card.in-view .phone-mockup.left, .project-card.in-view .phone-mockup.right { opacity: 1; }
+    }
+    .project-card:hover .phone-mockup.framed:not(:has(.kb-scroll)), .project-card.in-view .phone-mockup.framed:not(:has(.kb-scroll)) { background: transparent; box-shadow: none; }
+    .project-card:hover .phone-mockup.framed:not(:has(.kb-scroll))::after, .project-card.in-view .phone-mockup.framed:not(:has(.kb-scroll))::after { opacity: 0; }
+    .project-card:hover .phone-mockup:not(.framed), .project-card.in-view .phone-mockup:not(.framed) { border-color: transparent; box-shadow: none; }
+    @media (max-width: 768px) {
+      .phone-mockup video { border-radius: 13px; }
+      .card-subtitle { font-size: 0.9rem !important; line-height: 1.9 !important; text-wrap: balance; }
+    }
+    @media (max-width: 768px) {
+      .project-card { padding-top: 30px !important; gap: 24px !important; }
+      .project-card:has(.phone-stack) .card-media { height: 180px !important; }
+      .phone-stack { width: 220px !important; height: 180px !important; }
+      .phone-mockup { width: 80px !important; border-radius: 15px !important; }
+      .phone-mockup.main { width: 88px !important; }
+      .phone-mockup.left { left: 8px !important; top: 6px !important; }
+      .phone-mockup.right { right: 8px !important; top: 6px !important; }
+      .phone-mockup video { border-radius: 15px !important; }
+      .card-media { height: 180px !important; }
+      .mg-media { width: 260px !important; height: 170px !important; }
+      .project-card:has(.gd-stack) .card-media { height: 205px !important; }
+      .gd-stack { width: 282px !important; height: 205px !important; }
+      .gd-img { width: 120px !important; }
+      .gd-img.main, .project-card:hover .gd-img.main { left: 81px !important; }
+      .gd-img.left, .project-card:hover .gd-img.left { left: 6px !important; }
+      .gd-img.right, .project-card:hover .gd-img.right { left: 156px !important; }
+      .phone-mockup.left video { inset: -1px !important; width: calc(100% + 2px) !important; height: calc(100% + 2px) !important; }
+      .project-card.in-view .phone-mockup.left { background: transparent; border-color: transparent; box-shadow: none; overflow: visible; }
+    }
+    html, body { overflow-x: clip; }
+    .hero { overflow-x: clip; }
     /* ── MOTION GRAPHICS: single looping video (landscape-ish) ── */
     .mg-media {
       width: 340px;
@@ -291,12 +334,12 @@
        On hover: left@0, centre@144, right@288 → 14px gap each ✓ */
     .gd-stack {
       position: relative;
-      width: 418px;
-      height: 200px;
+      width: 420px;
+      height: 250px;
     }
     .gd-img {
       position: absolute;
-      width: 130px;
+      width: 162px;
       aspect-ratio: 4/5;
       border-radius: 14px;
       overflow: hidden;
@@ -306,13 +349,13 @@
     }
     .gd-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
     /* at rest: fanned with visible offset — overlap but not stacked */
-    .gd-img.main  { left: 144px; transform: translateY(-50%) rotate(0deg);    z-index: 3; }
-    .gd-img.left  { left: 55px;  transform: translateY(-50%) rotate(-10deg);  z-index: 2; opacity: 0.6; }
-    .gd-img.right { left: 233px; transform: translateY(-50%) rotate(10deg);   z-index: 2; opacity: 0.6; }
+    .gd-img.main  { left: 129px; transform: translateY(-50%) rotate(0deg);    z-index: 3; }
+    .gd-img.left  { left: 34px;  transform: translateY(-50%) rotate(-10deg);  z-index: 2; opacity: 0.6; }
+    .gd-img.right { left: 224px; transform: translateY(-50%) rotate(10deg);   z-index: 2; opacity: 0.6; }
     /* hover: spread to guaranteed no-overlap positions */
     .project-card:hover .gd-img.left  { left: 0px;   transform: translateY(-50%) rotate(0deg); opacity: 1; }
-    .project-card:hover .gd-img.main  { left: 144px; transform: translateY(-50%) rotate(0deg); }
-    .project-card:hover .gd-img.right { left: 288px; transform: translateY(-50%) rotate(0deg); opacity: 1; }
+    .project-card:hover .gd-img.main  { left: 129px; transform: translateY(-50%) rotate(0deg); }
+    .project-card:hover .gd-img.right { left: 258px; transform: translateY(-50%) rotate(0deg); opacity: 1; }
 
     .card-text { flex: 1; padding-left: 8px; }
 
@@ -461,7 +504,7 @@
       /* cards */
       .projects { padding: 16px 28px 60px; gap: 16px; }
       .project-card { flex-direction: column; padding: 20px 18px; gap: 16px; align-items: center; }
-      .card-media { flex: none; width: 100%; height: 130px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+      .card-media { flex: none; width: 100%; height: 130px; display: flex; align-items: center; justify-content: center; overflow: visible; }
       .card-text { text-align: center; width: 100%; }
       .card-title { font-size: clamp(1.4rem, 6vw, 2rem); }
       .btn-case { display: block; width: fit-content; margin: 0 auto; }
@@ -597,13 +640,13 @@
             <img class="still" src="pridentity/hifi3.png" alt="" />
             <video class="vid" src="pridentity/hifivid2.mp4" autoplay loop muted playsinline></video>
           </div>
-          <div class="phone-mockup main">
-            <img class="still" src="pridentity/hifi2.png" alt="" />
-            <video class="vid" src="pridentity/hifivid1.mp4" autoplay loop muted playsinline></video>
+          <div class="phone-mockup main framed">
+            <img class="still" src="depop/iso-screen.png" alt="" />
+            <video class="vid" src="depop/videos/depop-iso-post.mp4" autoplay loop muted playsinline></video>
           </div>
-          <div class="phone-mockup right">
-            <img class="still" src="ucdavisapp/hifi1.png" alt="" />
-            <video class="vid" src="ucdavisapp/davishifivid1.mp4" autoplay loop muted playsinline></video>
+          <div class="phone-mockup right framed">
+            <img class="still" src="kbeauty/mobile-still.jpg" alt="" />
+            <div class="vid kb-scroll"></div>
           </div>
         </div>
       </div>
@@ -1062,5 +1105,10 @@
 
   </script>
 <script src="gleam.js"></script>
+<script>
+(()=>{const mq=matchMedia('(hover: none), (max-width: 768px)');const cards=document.querySelectorAll('.project-card');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!mq.matches)return;e.target.classList.toggle('in-view',e.isIntersecting);e.target.querySelectorAll('video.vid').forEach(v=>{if(e.isIntersecting){v.currentTime=0;v.play().catch(()=>{})}})}),{rootMargin:'-30% 0px -30% 0px'});
+cards.forEach(c=>io.observe(c));})();
+</script>
 </body>
 </html>

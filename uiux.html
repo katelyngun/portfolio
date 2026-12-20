@@ -1082,9 +1082,9 @@
       }
     }
       /* Depop card: phone frame around raw screens */
-    .phone-mockup.framed{background:#1c1c1e;border:none;padding:4px;border-radius:20px;box-shadow:0 10px 26px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.12)}
-    .phone-mockup.framed img{border-radius:16px;object-fit:cover;object-position:top}
-    .phone-mockup.framed::after{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:30%;height:7px;border-radius:999px;background:#1c1c1e;z-index:2}
+    .phone-mockup.framed{background:#1c1c1e;border:none;padding:2.5px;border-radius:13px;box-shadow:0 10px 26px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.12)}
+    .phone-mockup.framed img{border-radius:11px;object-fit:cover;object-position:top}
+    .phone-mockup.framed::after{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:26%;height:6px;border-radius:999px;background:#1c1c1e;z-index:2}
 </style>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
@@ -1227,6 +1227,17 @@
       .laptop-mock{max-width:88%!important}
     }
   </style>
+  <style>
+    @media (max-width: 760px) {
+      .hero{text-align:left!important;padding:90px 40px 28px!important}
+      .hero .hero-title,.hero .page-sub{text-align:left!important;margin-left:0!important;margin-right:0!important}
+      .projects{padding-left:28px!important;padding-right:28px!important;gap:24px!important}
+      .project-card{padding:28px 20px 30px!important;margin-left:0!important;margin-right:0!important;width:auto!important}
+      .project-card .card-media{padding-top:22px!important}
+      .project-card .card-media:has(.phone-stack){height:180px!important;padding-top:0!important;display:flex!important;align-items:center!important;justify-content:center!important}
+      .project-card .card-media .phone-stack{margin:0!important;top:auto!important;transform:translateY(9px) scale(1.12);transform-origin:center 30%}
+    }
+  </style>
 </head>
 
 <body>
@@ -1357,7 +1368,7 @@
           </div>
 
           <div class="phone-mockup framed right">
-            <img src="depop/shipping-screen.png" alt="" />
+            <img src="depop/search-screen.png" alt="" />
           </div>
 
         </div>
