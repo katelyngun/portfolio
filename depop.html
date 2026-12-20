@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="localmedia.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Depop — Katelyn Gunawan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --text-dark: #2c2c2c;
+      --text-mid: #555;
+      --green-btn: #7a9e6e;
+      --accent: #c47a8a;
+      --section-gap: 80px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 300;
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      letter-spacing: 0.04em;
+      line-height: 1.9;
+    }
+    #bg-canvas {
+      position: fixed; inset: 0;
+      width: 100%; height: 100%;
+      z-index: -1; pointer-events: none;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 80px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+      background: linear-gradient(110deg, rgba(252,210,225,0.55) 0%, rgba(255,243,210,0.45) 100%);
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      border: 1px solid rgba(255,255,255,0.70);
+      border-radius: 100px;
+      padding: 4px 16px 4px 6px;
+      box-shadow: 0 4px 24px rgba(240,160,185,0.18), 0 1px 8px rgba(240,180,170,0.12),
+                  0 0 0 1px rgba(255,255,255,0.25) inset;
+    }
+    .nav-logo img {
+      height: 46px; width: 46px;
+      object-fit: contain; object-position: center;
+      display: block; flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+    .nav-logo span {
+      font-family: 'Urbanist', sans-serif;
+      font-size: 1.05rem; font-weight: 400;
+      color: var(--text-dark); letter-spacing: 0.04em;
+      transition: color 0.3s ease;
+    }
+    .nav-logo:hover img { transform: scale(1.15); }
+    .nav-logo:hover span { color: #7a9e6e; }
+    .nav-pills {
+      display: flex; list-style: none;
+      background: linear-gradient(110deg, rgba(252,210,225,0.55) 0%, rgba(255,243,210,0.45) 100%);
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      border: 1px solid rgba(255,255,255,0.70);
+      border-radius: 100px; padding: 5px;
+      box-shadow: 0 4px 24px rgba(240,160,185,0.18), 0 1px 8px rgba(240,180,170,0.12),
+                  0 0 0 1px rgba(255,255,255,0.25) inset;
+    }
+    .nav-pills li a {
+      display: block; padding: 8px 20px; border-radius: 100px;
+      font-size: 0.83rem; font-weight: 400; color: var(--text-dark);
+      text-decoration: none; white-space: nowrap; letter-spacing: 0.03em;
+      transition: background 0.2s;
+    }
+    .nav-pills li a.active,
+    .nav-pills li a:hover {
+      background: rgba(255,248,251,0.9); box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    /* ── PAGE WRAPPER ── */
+    .page { max-width: 1100px; margin: 0 auto; padding: 0 80px 100px; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 52vh; display: flex; align-items: center;
+      padding-top: 110px; gap: 60px;
+    }
+    .hero-left { flex: 1; }
+    .hero-eyebrow {
+      font-size: 0.9rem; font-weight: 300; color: var(--text-mid);
+      text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 10px;
+    }
+    .hero-title {
+      font-size: clamp(3rem, 6vw, 5rem); font-weight: 700;
+      color: var(--text-dark); line-height: 1.05; margin-bottom: 10px;
+    }
+    .hero-subtitle {
+      font-size: 1rem; color: var(--text-mid); font-weight: 300; letter-spacing: 0.06em;
+    }
+    .hero-right {
+      flex: 0 0 320px;                        /* ← HERO MOCKUP WIDTH (container) */
+      display: flex; justify-content: flex-end;
+    }
+    .hero-mockup {
+      width: 300px;                            /* ← HERO MOCKUP WIDTH (image itself) */
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 16px 48px rgba(180,120,150,0.22);
+    }
+    .hero-mockup img {
+      width: 100%; display: block;
+    }
+
+    /* ── SHARED ── */
+    section { margin-bottom: var(--section-gap); }
+    .section-label {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+    }
+    .body-text {
+      font-size: 1rem; color: var(--text-mid); font-weight: 300;
+      line-height: 1.9; letter-spacing: 0.04em;
+    }
+    .divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, rgba(200,150,170,0.25), rgba(200,150,170,0.08));
+      margin-bottom: var(--section-gap);
+    }
+    .glass-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.72) 0%, rgba(252,240,245,0.25) 100%);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.75); border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 32px rgba(210,140,170,0.15), 0 2px 8px rgba(200,120,155,0.06);
+    }
+    .caption {
+      font-size: 0.8rem; color: var(--text-mid); text-align: center;
+      font-weight: 300; letter-spacing: 0.05em; margin-top: 10px;
+    }
+
+    /* ── PROBLEM / SOLUTION 2-COL ── */
+    .ps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+    .ps-card { border-radius: 16px; padding: 28px 32px; }
+    .ps-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.65), rgba(252,235,245,0.30));
+      border: 1px solid rgba(255,255,255,0.75);
+      box-shadow: 0 4px 20px rgba(210,140,170,0.12);
+    }
+    .ps-label {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; margin-bottom: 10px;
+      color: var(--accent);
+    }
+    .ps-text { font-size: 0.95rem; color: var(--text-mid); font-weight: 300; line-height: 1.8; }
+
+    /* ── SINGLE FULL-WIDTH IMAGE ── */
+    .full-img-card {
+      margin-top: 28px;
+      display: flex; justify-content: center;  /* centers the smaller image */
+    }
+    .full-img-card img {
+      width: 60%;                               /* ← LO-FI IMAGE SIZE (% of content area) */
+      display: block; border-radius: 14px;
+    }
+
+    /* ── MIDFI: full width image ── */
+    .midfi-wrap {
+      margin-top: 28px;
+    }
+    .midfi-wrap img {
+      width: 100%; display: block; border-radius: 14px;
+    }
+
+    /* ── HI-FI GROUPS ── */
+    .hifi-group { margin-top: 28px; }
+    .hifi-group + .hifi-group { margin-top: 52px; }
+
+    /* 3-col row: side phones smaller, center video larger */
+    .phone-row-3 {
+      display: grid;
+      grid-template-columns: 0.8fr 1fr 0.8fr; /* ← SIDE vs CENTER SIZE RATIO */
+      gap: 20px;
+      align-items: center;
+      max-width: 82%;        /* ← PHONE ROW OVERALL SIZE */
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .phone-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .hifi-group { margin-top: 28px; }
+    .hifi-group + .hifi-group { margin-top: 90px; } /* ← GAP BETWEEN ROWS */
+    .phone-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.72) 0%, rgba(252,240,245,0.25) 100%);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.75); border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 8px 32px rgba(210,140,170,0.15), 0 2px 8px rgba(200,120,155,0.06);
+      overflow: hidden;
+    }
+    .phone-card img {
+      width: 100%;
+      display: block;
+      border-radius: 10px;
+      /* natural aspect ratio ~253x518 ≈ 9:18.4 */
+    }
+    .phone-card video {
+      width: 100%;
+      display: block;
+      border-radius: 10px;
+      /* videos should match same portrait aspect ratio */
+      aspect-ratio: 9 / 18.4;
+      object-fit: cover;
+      background: #1a1a1a;
+    }
+
+    .hifi-row-caption {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── LIFESTYLE PHOTOS ── */
+    .lifestyle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+    .lifestyle-row img {
+      width: 100%; display: block; border-radius: 20px;
+      box-shadow: 0 8px 28px rgba(180,120,150,0.18);
+    }
+
+    /* ── CTAs ── */
+    .cta-wrap { display: flex; justify-content: center; gap: 20px; margin-top: 60px; flex-wrap: wrap; }
+    .btn-cta {
+      display: inline-block; padding: 14px 36px;
+      background: var(--green-btn); color: #fff;
+      border-radius: 100px; font-size: 0.9rem; font-weight: 500;
+      letter-spacing: 0.04em; text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      box-shadow: 0 4px 20px rgba(122,158,110,0.3);
+    }
+    .btn-cta:hover { background: #6a8e5e; transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-block; padding: 14px 36px;
+      border: 2px solid var(--green-btn); color: var(--green-btn);
+      border-radius: 100px; font-size: 0.9rem; font-weight: 500;
+      letter-spacing: 0.04em; text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+      background: transparent;
+    }
+    .btn-outline:hover { background: var(--green-btn); color: #fff; }
+
+    footer {
+      text-align: center; padding: 40px;
+      font-size: 0.78rem; color: rgba(80,50,65,0.45); letter-spacing: 0.05em;
+    }
+
+    @media (max-width: 800px) {
+      .page { padding: 0 24px 80px; }
+      nav { padding: 14px 20px; }
+      .hero { flex-direction: column; padding-top: 90px; }
+      .ps-grid, .phone-row-3, .lifestyle-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── HAMBURGER MENU ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 38px; height: 38px;
+      background: linear-gradient(110deg, rgba(252,210,225,0.55) 0%, rgba(255,243,210,0.45) 100%);
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      border: 1px solid rgba(255,255,255,0.70);
+      border-radius: 50%;
+      padding: 9px;
+      cursor: pointer;
+      box-shadow: 0 4px 24px rgba(240,160,185,0.18), 0 0 0 1px rgba(255,255,255,0.25) inset;
+      transition: box-shadow 0.2s;
+    }
+    .hamburger span {
+      display: block; width: 100%; height: 1.5px;
+      background: var(--text-dark); border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 70px; left: 16px; right: 16px;
+      z-index: 99;
+      background: linear-gradient(135deg, rgba(252,210,225,0.45) 0%, rgba(255,243,210,0.38) 100%);
+      backdrop-filter: blur(24px) saturate(1.5);
+      -webkit-backdrop-filter: blur(24px) saturate(1.5);
+      border: 1px solid rgba(255,255,255,0.70);
+      border-radius: 20px;
+      padding: 8px;
+      box-shadow: 0 8px 32px rgba(210,140,170,0.18), 0 2px 8px rgba(200,120,155,0.10),
+                  0 0 0 1px rgba(255,255,255,0.25) inset;
+      flex-direction: column; gap: 3px;
+      animation: menuIn 0.25s cubic-bezier(0.22,1,0.36,1);
+    }
+    .mobile-menu.open { display: flex; }
+    @keyframes menuIn {
+      from { opacity: 0; transform: translateY(-10px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .mobile-menu a {
+      display: block; padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 0.9rem; font-weight: 400;
+      color: var(--text-dark); text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: background 0.2s;
+    }
+    .mobile-menu a:hover, .mobile-menu a.active {
+      background: rgba(255,248,251,0.85);
+    }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-pills  { display: none; }
+      nav { padding: 16px 20px; }
+      nav .nav-logo { padding: 5px !important; }
+      nav     .nav-logo img {
+      height: 46px; width: 46px;
+      object-fit: contain; object-position: center;
+      display: block; flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+      nav .nav-logo span { display: none !important; }
+    }
+    @media (max-width: 480px) {
+      nav .nav-logo img { height: 38px !important; width: 38px !important; }
+    }
+  </style>
+  <style>
+    /* ── HOME-GREEN BUTTONS: match the homepage "View" buttons ── */
+    .btn-cta {
+      background: #c8d98a !important; color: #4a5820 !important;
+      border: 1.5px solid #c8d98a !important; box-shadow: 0 4px 18px rgba(176,192,80,0.25) !important;
+    }
+    .btn-cta:hover { background: #bccd78 !important; border-color: #bccd78 !important; color: #4a5820 !important; }
+    .btn-outline {
+      background: rgba(176,192,80,0.12) !important; color: #5e6e2a !important;
+      border: 1.5px solid #b0c060 !important;
+    }
+    .btn-outline:hover { background: #c8d98a !important; color: #4a5820 !important; border-color: #c8d98a !important; }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── SITE HEADINGS: Outfit (matches home) ── */
+    h1, h2, h3, .hero-title, .card-title, .walk-title, .goal-title, .clip-title, .kc-title, .zine-heading, .overlay-title {
+      font-family: 'Outfit', sans-serif !important; font-weight: 400 !important; letter-spacing: -0.01em;
+    }
+    .hero-eyebrow, .nav-logo span { font-family: 'Outfit', sans-serif !important; font-weight: 300 !important; }
+  </style>
+  <link rel="stylesheet" href="gleam.css" />
+  <style>
+    .ph{border:1.5px dashed rgba(196,122,138,.45);border-radius:14px;background:rgba(255,255,255,.55);color:rgba(150,90,110,.75);font-size:.82rem;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;min-height:180px;margin:24px 0;font-style:italic}
+    .ph-hero{min-height:340px;margin:0}.ph-phone{min-height:320px;margin:0}.ph-video{min-height:380px}
+    .meta-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:36px}
+    .meta-k{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#c47a8a;margin-bottom:6px}
+    .meta-v{font-size:.88rem;line-height:1.5;color:rgba(60,35,45,.8)}
+    .disclaimer{font-size:.75rem;color:rgba(80,50,65,.45);margin-top:18px;font-style:italic}
+    .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}
+    .trio-card{background:rgba(255,255,255,.6);border-radius:14px;padding:20px}
+    .trio-card.hl{background:rgba(250,215,225,.6)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}.stats.two{grid-template-columns:1fr 1fr}
+    .stat-n{font-size:2.4rem;font-weight:600;color:#c47a8a;line-height:1}
+    .stat-l{font-size:.85rem;color:rgba(60,35,45,.7);margin-top:6px}
+    .stat-src{font-size:.72rem;color:rgba(80,50,65,.45);margin:10px 0 24px}
+    .hmw{font-size:1.15rem;line-height:1.6;font-style:italic;color:#a05a6c;border-left:3px solid #e8a0b4;padding-left:18px;margin:24px 0}
+    .feat-num{font-size:2.8rem;font-weight:600;color:rgba(196,122,138,.35);line-height:1;margin-bottom:6px}
+    .feat-tag{font-style:italic;color:rgba(80,50,65,.6);margin:-6px 0 18px}
+    .sub{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center;margin:32px 0}
+    .sub-h{font-weight:600;color:rgba(60,35,45,.9);margin-bottom:8px}
+    .callout{background:rgba(250,215,225,.45);border-radius:12px;padding:16px 20px;margin-top:20px;font-size:.92rem}
+    .ba{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:12px 0;border-bottom:1px solid rgba(200,160,175,.25)}
+    .ba-k{font-weight:600;font-size:.88rem;color:#c47a8a}.ba-v{font-size:.9rem;line-height:1.55;color:rgba(60,35,45,.8)}
+    .todo{background:#fff3b0;color:#7a6200;font-style:italic;padding:0 4px;border-radius:4px}
+    .credits{font-size:.8rem;color:rgba(80,50,65,.6);margin-top:28px;line-height:1.7}
+    @media(max-width:760px){.meta-row,.trio,.stats{grid-template-columns:1fr 1fr}.sub,.ba{grid-template-columns:1fr}}
+    .vid-phone{display:flex;justify-content:center}.vid-phone video{width:100%;max-width:300px;border-radius:28px;box-shadow:0 12px 40px rgba(196,122,138,.25);display:block}
+    .iso-row{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin:32px 0}.iso-col .vid-phone video{max-width:220px}.iso-col .sub-h{margin-top:18px;text-align:center}.iso-text{font-size:.86rem;line-height:1.6;color:rgba(60,35,45,.75);text-align:center}
+    @media(max-width:760px){.iso-row{grid-template-columns:1fr}}
+    /* even out white space: trim ~3% off the left of each recording */
+    .vid-phone{display:flex;justify-content:center}
+    .vid-crop{width:100%;max-width:240px;overflow:hidden;border-radius:28px;box-shadow:0 12px 40px rgba(196,122,138,.22);line-height:0}
+    .iso-col .vid-crop{max-width:220px}
+    .vid-crop video{width:103.1%;margin-left:-3.1%;max-width:none!important;border-radius:0!important;box-shadow:none!important;display:block}
+    .sub{grid-template-columns:1.5fr 1fr;gap:56px}
+    .body-text,.iso-text,.ps-text,.ba-v,.feat-tag,.hmw,.callout,.hero-subtitle{text-wrap:pretty}
+    .sub-h,.section-label,.ps-label{text-wrap:balance}
+    .sub-center{align-items:center}
+    .flist{display:grid;gap:14px;margin-top:22px;padding-left:16px;border-left:2px solid rgba(232,160,180,.6)}
+    .flist .sub-h{margin-bottom:2px}.iso-text-l{font-size:.86rem;line-height:1.55;color:rgba(60,35,45,.75);text-wrap:pretty}
+    .iso-row.two{grid-template-columns:repeat(2,1fr);max-width:620px;margin-left:auto;margin-right:auto}
+    .iso-col .ph-phone{width:220px;height:426px;min-height:0;margin:0 auto;border-radius:28px}
+    .iso-row.two .vid-crop{max-width:220px}
+    .feat-head{margin-bottom:22px}
+    .feat-head .feat-num{margin-bottom:4px}
+    .feat-title{font-family:'Outfit',sans-serif!important;font-weight:400!important;font-size:clamp(1.9rem,3.4vw,2.6rem);color:var(--text-dark,#3a2530);line-height:1.15;letter-spacing:-0.01em;margin:0}
+    .feat-sub{font-style:italic;font-size:1.02rem;color:rgba(80,50,65,.6);margin-top:6px;text-wrap:balance}
+    .iso-row{margin-top:36px}
+    .feat-head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:18px;margin-bottom:22px}
+    .feat-head .feat-num{margin:0;line-height:1}
+    .feat-head .feat-sub{flex-basis:100%}
+    .flist{gap:10px}
+    .iso-text{text-wrap:balance!important;max-width:220px;margin-left:auto;margin-right:auto}
+    .feat-split{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:start}
+    .feat-split .flist{margin-bottom:0}
+    .callout{background:rgba(255,255,255,.6)!important;margin-top:48px!important}
+    .iso-row{margin:40px 0}
+    .sub{margin:44px 0}
+    .stats{margin-top:36px}.trio{margin:36px 0}
+    @media(max-width:760px){.feat-split{grid-template-columns:1fr}}
+    /* feature headers: tie to site accent + hero subtitle */
+    .feat-head .feat-num{color:var(--accent);font-family:'Outfit',sans-serif;font-weight:400;font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.15}
+    .feat-sub{font-style:normal!important;font-size:1rem!important;color:var(--text-mid)!important;font-weight:300;letter-spacing:.06em;margin-top:8px!important}
+    /* impact line: no box, accent rule + label like section labels */
+    .callout{background:none!important;border-radius:0!important;padding:4px 0 4px 18px!important;border-left:2px solid var(--accent);margin-top:48px!important}
+    .callout-k{font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+    .callout-t{font-size:1rem;line-height:1.6;color:var(--text-dark,#3a2530);text-wrap:pretty}
+    .callout{border-left:none!important;padding-left:0!important}
+    .callout-t{font-size:1.15rem!important;line-height:1.6!important;font-style:italic;color:#a05a6c!important;border-left:3px solid #e8a0b4;padding-left:18px}
+    .big-stat{display:flex;align-items:center;gap:20px;margin:36px 0 8px}.big-stat .stat-n{font-size:3.2rem}.big-stat-l{font-size:1.02rem;line-height:1.5;color:rgba(60,35,45,.8);max-width:340px;text-wrap:balance}
+    .stats.sm{margin:28px 0 0}.stats.sm .stat-n{font-size:1.9rem}.stats.sm .stat-l{font-size:.85rem;text-wrap:balance}
+    .insights{margin:40px 0 0;padding:26px 0;border-top:1px solid rgba(200,150,170,.35);border-bottom:1px solid rgba(200,150,170,.35)}
+    .insights-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+    .mini-label{font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0}
+    .insights-src{font-size:.78rem;color:rgba(80,50,65,.5);letter-spacing:.04em;margin:0}
+    .insights-row{display:grid;grid-template-columns:repeat(3,1fr)}
+    .insights-row>div{padding:0 24px;border-left:1px solid rgba(200,150,170,.3)}
+    .insights-row>div:first-child{padding-left:0;border-left:none}
+    .ins-n{font-family:'Outfit',sans-serif;font-size:1.9rem;font-weight:400;color:var(--accent);line-height:1;margin-bottom:8px}
+    .ins-l{font-size:.86rem;line-height:1.5;color:rgba(60,35,45,.75);text-wrap:balance;margin:0}
+    .mini-label.stuck{margin-top:56px}
+    .mini-label.stuck+.trio{margin-top:16px}
+    @media(max-width:760px){.insights-row{grid-template-columns:1fr;gap:18px}.insights-row>div{padding:0;border-left:none}}
+    .callout.in-split{margin-top:40px!important}
+    .feat-split>div:first-child{display:flex;flex-direction:column;height:100%}
+    .feat-split>div:first-child .callout.in-split{margin-top:auto!important;padding-top:32px!important}
+    .feat-split{align-items:stretch}.feat-split .vid-phone{align-items:flex-start}
+    .feat-split>div:first-child .sub-text{flex:1;display:flex;flex-direction:column}
+    .insights{margin-top:56px!important}
+    .insights-head{margin-bottom:32px!important}
+    .meta-row{display:flex!important;flex-wrap:wrap;gap:20px 64px!important;margin-top:36px}
+    .meta-label{font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+    .meta-text{font-size:.92rem;color:var(--text-mid);line-height:1.6}
+    h1,h2,h3,.hero-title{font-family:'Outfit',sans-serif!important;font-weight:400!important;letter-spacing:-0.01em}
+    .hero-eyebrow,.nav-logo span{font-family:'Outfit',sans-serif!important;font-weight:300!important}
+    .insights{border-top:none!important;border-bottom:none!important;padding:0!important;margin-top:64px!important}
+    .body-text.next{margin-top:32px}
+    .feat-sec{padding:48px 0}
+    .insights-head{display:block!important;margin-bottom:28px!important}
+    .insights-src{margin-top:6px!important}
+    .iso-row{margin-top:64px!important;margin-bottom:8px!important}
+    .feat-split{gap:80px!important}
+    .feat-split .vid-phone{padding-top:8px}
+    .iso-row{margin-bottom:72px!important}
+    .iso-row + .callout{margin-top:0!important}
+    .iso-text{margin-top:20px!important;font-size:.95rem!important;font-weight:400!important;color:var(--accent)!important;letter-spacing:.06em;line-height:1.55!important;text-align:center}
+    .callout-t{color:var(--text-dark,#3a2530)!important}
+    .flist .sub-h{font-size:.95rem!important;font-weight:400!important;color:var(--accent)!important;letter-spacing:.06em;line-height:1.55;margin:0}
+    .dp-mock{position:relative;height:460px;border-radius:24px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+      background:radial-gradient(120% 90% at 30% 20%,#ff5a3c 0%,#ff2300 45%,#d91c00 100%);box-shadow:0 18px 50px rgba(255,35,0,.18)}
+    .dp-bg{position:absolute;font-family:'Outfit',sans-serif;font-weight:700;font-size:15rem;letter-spacing:-.04em;color:rgba(255,255,255,.12);line-height:1;bottom:-28px;left:-10px;pointer-events:none}
+    .dp-phone{position:relative;width:200px;border-radius:34px;background:#111;padding:7px;transform:rotate(-6deg);box-shadow:0 30px 60px rgba(60,0,0,.35),0 8px 18px rgba(60,0,0,.25)}
+    .dp-phone img{display:block;width:100%;border-radius:28px}
+    .dp-tag{position:absolute;top:28px;right:28px;background:#fff;color:#111;font-family:'Outfit',sans-serif;font-weight:600;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:999px;transform:rotate(4deg);box-shadow:0 6px 16px rgba(60,0,0,.2)}
+    .dp-mock{width:320px;height:440px;flex:0 0 320px}
+    .dp-phone{width:178px}
+    .dp-bg{font-size:11rem;bottom:-22px;left:-8px}
+    .dp-tag{top:22px;left:22px;right:auto;transform:rotate(-4deg);font-size:.72rem;padding:7px 12px}
+    .dp-mock{height:380px!important;width:340px!important;flex:0 0 340px!important}
+    .dp-phone{width:152px!important}
+    .hero-subtitle{margin-top:16px}
+    .dp-mock{width:380px!important;height:300px!important;flex:0 0 380px!important;align-items:flex-start!important;padding-top:34px}
+    .dp-phone{width:190px!important}
+    .hero-subtitle{text-wrap:balance}
+    .dp-mock{width:360px!important;flex:0 0 360px!important}
+    .dp-mock{align-items:center!important;padding-top:0!important}
+    .dp-phone{width:128px!important;padding:5px!important;border-radius:24px!important}
+    .dp-phone img{border-radius:20px!important}
+    .hero{align-items:stretch!important}
+    .hero-left{display:flex;flex-direction:column;justify-content:flex-end}
+    .hero-left .meta-row{margin-top:40px}
+    .dp-mock{width:420px!important;flex:0 0 420px!important;height:340px!important}
+    .dp-phone{width:150px!important}
+    .hero + .divider{margin-top:72px!important}
+    .hero-subtitle{white-space:nowrap}
+    .dp-mock{width:350px!important;flex:0 0 350px!important;height:360px!important}
+    .dp-phone{width:156px!important}
+    @media(max-width:760px){.hero-subtitle{white-space:normal}}
+    .hero-left .meta-row{margin-top:56px!important}
+    .hero-right{align-self:flex-end}
+    .dp-mock{height:300px!important;align-items:flex-start!important;padding-top:30px!important}
+    .dp-phone{width:170px!important}
+    .dp-mock{height:236px!important;padding-top:22px!important}
+    .dp-phone{width:148px!important}
+    .hero{align-items:center!important}
+    .hero-left{justify-content:center!important}
+    .hero-right{align-self:center!important}
+    .dp-mock{height:310px!important;padding-top:24px!important}
+    .dp-phone{width:136px!important}
+    .hero-left{padding-bottom:14px}
+    .dp-mock{align-items:center!important;padding-top:0!important}
+    .dp-phone{width:126px!important}
+    .hero-subtitle{font-size:1.12rem!important;font-weight:500!important;color:var(--text-dark)!important;letter-spacing:-.005em;margin-top:18px!important}
+    .hero-subtitle{font-weight:400!important;color:#5a4a50!important;margin-top:6px!important}
+    .hero + .divider{margin-top:40px!important}
+    .hero-left .meta-row{margin-top:80px!important}
+    .dp-mock{height:334px!important}
+    .dp-phone{width:134px!important}
+    .hero-subtitle{color:#9a8a90!important;font-weight:300!important;margin-top:10px!important}
+    .hero-left .meta-row{margin-top:71px!important}
+    .dp-mock{background:radial-gradient(120% 90% at 30% 20%,#f2452a 0%,#e02200 50%,#b81a00 100%)!important}
+    .insights-head{display:block!important}
+    .ins-list{margin-top:18px!important}
+    .ins-intro{margin-top:10px!important;margin-bottom:0!important}
+    .ins-list .sub-h{color:var(--text-dark)!important;letter-spacing:0!important;font-size:1rem!important}
+    .ins-list .body-text{margin:0!important}
+    .ins-num{color:var(--accent)}
+    .ans-card{display:block;text-decoration:none;color:inherit;transition:transform .25s ease}
+    .ans-card:hover{transform:translateY(-3px)}
+    .ans-q{font-size:1rem;color:var(--text-mid,#8a7a80);font-style:italic;margin:0 0 14px}
+    .ans-a{font-family:'Outfit',sans-serif;font-size:1.15rem;color:var(--text-dark);margin:0}
+    .ans-n,.ans-arrow{color:var(--accent)}
+    html{scroll-behavior:smooth}
+    #f2 .body-text{text-wrap:pretty!important}
+  </style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <img src="logo.png" alt="Katelyn Gunawan logo" />
+    <span>Katelyn Gunawan</span>
+  </a>
+  <ul class="nav-pills" id="navPills">
+      <li><a href="uiux.html" class="active">UI/UX</a></li>
+      <li><a href="motiongraphics.html">Motion Graphics</a></li>
+      <li><a href="graphicdesigns.html">Graphic Design</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+      <!-- hamburger — mobile only -->
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="uiux.html" class="active">UI/UX</a>
+  <a href="motiongraphics.html">Motion Graphics</a>
+  <a href="graphicdesigns.html">Graphic Design</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      
+      <h1 class="hero-title">Depop</h1>
+      <p class="hero-subtitle">Helping buyers find exactly what they want, from sellers they trust</p>
+      <div class="meta-row">
+      <div><p class="meta-label">Role</p><p class="meta-text">Product Designer</p></div>
+      <div><p class="meta-label">Tools</p><p class="meta-text">Figma, FigJam, Figma Slides, Qualtrics</p></div>
+    </div>
+    </div>
+    <div class="hero-right">
+      <div class="dp-mock">
+        <div class="dp-phone"><img src="depop/iso-screen.png" alt="In Search Of post screen on Depop" /></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <section>
+    <p class="section-label">Overview</p>
+    <p class="body-text">Depop is a secondhand online marketplace popular with Gen Z, where every purchase means trusting a stranger. Our team conceptualized new features to help buyers shop with confidence. Most Depop buyers are <b>high-intent</b>: they come looking for something specific, so any uncertainty about the item, the seller, or shipping can stop a sale. I focused on designing three of these features: <b>In Search Of</b>, <b>Search Filters</b>, and <b>Shipping Confidence</b>.</p>
+    <div class="insights">
+      <div class="insights-head"><p class="mini-label">Research Insights</p></div>
+      <div class="flist ins-list">
+        <div><p class="body-text"><span class="ins-num">68%</span> hesitate to buy because of&nbsp;uncertainty</p></div>
+        <div><p class="body-text"><span class="ins-num">27%</span> have been ghosted by&nbsp;a&nbsp;seller</p></div>
+        <div><p class="body-text"><span class="ins-num">35%</span> check a seller's follow-through after sending&nbsp;an&nbsp;offer</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <p class="section-label">The Problem</p>
+    <p class="body-text">Search on Depop is built for browsing, not hunting. Buyers who know what they want get stuck at three moments:</p>
+    
+    <div class="trio">
+      <div class="trio-card"><p class="ps-label">It isn't listed</p><p class="ps-text">Search only shows what exists, so a specific want hits a&nbsp;dead&nbsp;end.</p></div>
+      <div class="trio-card"><p class="ps-label">The seller is unknown</p><p class="ps-text">Nothing separates active, reliable sellers from&nbsp;inactive&nbsp;ones.</p></div>
+      <div class="trio-card"><p class="ps-label">The timing is unclear</p><p class="ps-text">"When will it ship?" means messaging and&nbsp;waiting.</p></div>
+    </div>
+    
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <p class="section-label">The Goal</p>
+    <p class="hmw">How might we help high-intent buyers get what they want, from a seller they trust, when they need it?</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="feat-sec" id="f1">
+    <div class="feat-head"><p class="feat-num">01</p><h2 class="feat-title">In Search Of</h2></div>
+    <p class="body-text">When buyers can't find what they want, their only option is an ISO post: a fake listing with a placeholder price and a "Do not buy" warning. It's a hassle to make and clutters feeds of real listings. In Search Of makes it a real feature: each request gets a clear ISO tag and its own feed, sellers come to the buyer, and open bidding keeps it fair.</p>
+    <div class="iso-row">
+      <div class="iso-col">
+        <div class="vid-phone"><div class="vid-crop"><video src="depop/videos/depop-iso-post.mp4" autoplay loop muted playsinline></video></div></div>
+        <p class="iso-text">Buyers describe the item, size, budget, and deadline.</p>
+      </div>
+      <div class="iso-col">
+        <div class="vid-phone"><div class="vid-crop"><video src="depop/videos/depop-iso-offerer.mp4" autoplay loop muted playsinline></video></div></div>
+        <p class="iso-text">Buyers track the top offer, bids, and&nbsp;time&nbsp;left.</p>
+      </div>
+      <div class="iso-col">
+        <div class="vid-phone"><div class="vid-crop"><video src="depop/videos/depop-iso-seller.mp4" autoplay loop muted playsinline></video></div></div>
+        <p class="iso-text">Sellers counter within budget and sell to the top&nbsp;bidder.</p>
+      </div>
+    </div>
+    <div class="callout"><p class="callout-k">Impact</p><p class="callout-t">Depop's biggest search dead end becomes a new source of sales, for buyers and&nbsp;sellers&nbsp;alike.</p></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="feat-sec" id="f2">
+    <div class="feat-split">
+      <div>
+        <div class="feat-head"><p class="feat-num">02</p><h2 class="feat-title">Search Filters</h2></div>
+        <div class="sub-text">
+        <p class="body-text">When an item <i>is</i> listed, high-intent buyers want to rule out risky sellers before they get attached. I extended Depop's existing search filters to help them find trustworthy sellers and better deals up front.</p>
+        <div class="flist">
+          <div><p class="sub-h">Filter by seller ratings and&nbsp;activity</p></div>
+          <div><p class="sub-h">Filter by fast-shipping&nbsp;sellers</p></div>
+          <div><p class="sub-h">Toggle for bundle&nbsp;discounts</p></div>
+        </div>
+        <div class="callout in-split"><p class="callout-k">Impact</p><p class="callout-t">Fewer ghosted buyers, and more sales for reliable&nbsp;sellers.</p></div>
+      </div>
+      </div>
+      <div class="vid-phone"><div class="vid-crop"><video src="depop/videos/depop-searchfilters.mp4" autoplay loop muted playsinline></video></div></div>
+    </div>
+    
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="feat-sec" id="f3">
+    <div class="feat-head"><p class="feat-num">03</p><h2 class="feat-title">Shipping Confidence</h2></div>
+    <p class="body-text">Buyers didn't need a promise. They needed a date. Instead of messaging a seller and waiting, buyers can see when an item will ship before they buy, and sellers can keep it accurate in seconds. Estimates come from each seller's real shipping history.</p>
+    <div class="iso-row two">
+      <div class="iso-col">
+        <div class="vid-phone"><div class="vid-crop"><video src="depop/videos/depop-shippingconfidence-buyer.mp4" autoplay loop muted playsinline></video></div></div>
+        <p class="iso-text">See each seller's typical drop-off days before&nbsp;buying.</p>
+      </div>
+      <div class="iso-col">
+        <div class="vid-phone"><div class="vid-crop"><video src="depop/videos/depop-shippingconfidence-seller.mp4" autoplay loop muted playsinline></video></div></div>
+        <p class="iso-text">Set the next drop-off in one tap, or use Away Mode.</p>
+      </div>
+    </div>
+    <div class="callout"><p class="callout-k">Impact</p><p class="callout-t">Fewer shipping inquiry messages for sellers, and more confident checkouts for&nbsp;buyers.</p></div>
+  </section>
+
+  
+
+  
+
+  
+
+  <div class="divider"></div>
+
+  <section>
+    <p class="section-label">Iteration &amp; Next Steps</p>
+    <p class="body-text">I've iterated on these features through five rounds of usability feedback, focusing on reducing cognitive load and integrating each feature more seamlessly into Depop's existing system.</p>
+    <p class="body-text">Next, I'm gathering feedback from more industry designers for final iterations, then sending a proposal to Depop.</p>
+  </section>
+
+  <!-- CTAs -->
+  <div class="cta-wrap">
+    <a href="uiux.html" class="btn-cta">Next Project</a>
+    <a href="uiux.html" class="btn-outline">← Back to All UI/UX</a>
+  </div>
+
+</div>
+
+<footer>
+  <div style="display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:10px;padding:0 40px;flex-wrap:wrap;">
+    <a href="mailto:kategunawan@gmail.com" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:rgba(80,50,65,0.55);font-size:0.78rem;letter-spacing:0.05em;transition:color 0.2s;white-space:nowrap;" onmouseover="this.style.color='#c47a8a'" onmouseout="this.style.color='rgba(80,50,65,0.55)'">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+      <span>kategunawan@gmail.com</span>
+    </a>
+    <span style="color:rgba(200,160,175,0.4);">·</span>
+    <a href="https://www.linkedin.com/in/katelyn-gunawan-74b05734a" target="_blank" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:rgba(80,50,65,0.55);font-size:0.78rem;letter-spacing:0.05em;transition:color 0.2s;white-space:nowrap;" onmouseover="this.style.color='#c47a8a'" onmouseout="this.style.color='rgba(80,50,65,0.55)'">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      <span>linkedin.com/in/katelyn-gunawan</span>
+    </a>
+  </div>
+  <p style="font-size:0.75rem;color:rgba(80,50,65,0.35);letter-spacing:0.05em;">© Katelyn Gunawan</p>
+</footer>
+
+<script>
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, scrollY = 0, mouse = { x: -999, y: -999 };
+function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+window.addEventListener('scroll', () => { scrollY = window.scrollY; });
+window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+window.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });
+const bubbles = [];
+const BUBBLE_COUNT = 38;
+function bubbleColor(normY) {
+  if (normY < 0.45) {
+    const cols = [[250,210,220],[252,220,210],[248,205,218],[252,225,215]];
+    return cols[Math.floor(Math.random()*cols.length)];
+  } else {
+    const cols = [[210,235,205],[195,228,195],[248,210,222],[215,238,210],[245,205,220]];
+    return cols[Math.floor(Math.random()*cols.length)];
+  }
+}
+for (let i = 0; i < BUBBLE_COUNT; i++) {
+  const normY = Math.random(); const [r,g,b] = bubbleColor(normY);
+  bubbles.push({ x: Math.random()*1.2-0.1, y: normY, pageH: 2.8, r0: 14+Math.random()*38,
+    drift: (Math.random()-0.5)*0.00018, floatSpeed: 0.00008+Math.random()*0.00012,
+    floatAmp: 6+Math.random()*14, floatOffset: Math.random()*Math.PI*2,
+    alpha: 0.62+Math.random()*0.20, r, g, b, vx: 0, vy: 0 });
+}
+const wave = { amp:18, freq:0.0045, speed:0.012, phase:0, yBase:0.88 };
+let t = 0;
+function draw() {
+  t++;
+  ctx.clearRect(0,0,W,H);
+  const grad = ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,'#fce8ef'); grad.addColorStop(0.45,'#fef0f4'); grad.addColorStop(1,'#ffffff');
+  ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+  bubbles.forEach(b => {
+    const screenX = b.x*W, pagePixelY = b.y*b.pageH*H;
+    const screenY = pagePixelY - scrollY + Math.sin(t*b.floatSpeed*60+b.floatOffset)*b.floatAmp;
+    if (screenY < -80 || screenY > H+80) return;
+    b.x += b.drift; if(b.x<-0.1) b.x=1.1; if(b.x>1.1) b.x=-0.1;
+    const ddx=screenX-mouse.x, ddy=screenY-mouse.y, md=Math.sqrt(ddx*ddx+ddy*ddy);
+    if(md<140&&md>0){const f=(140-md)/140*0.5; b.vx+=(ddx/md)*f; b.vy+=(ddy/md)*f;}
+    b.vx*=0.9; b.vy*=0.9;
+    const bx=b.x*W+b.vx, by=screenY+b.vy;
+    const fill=ctx.createRadialGradient(bx,by,0,bx,by,b.r0);
+    fill.addColorStop(0,`rgba(${b.r},${b.g},${b.b},${b.alpha})`);
+    fill.addColorStop(0.6,`rgba(${b.r},${b.g},${b.b},${b.alpha*0.6})`);
+    fill.addColorStop(1,`rgba(${b.r},${b.g},${b.b},0)`);
+    ctx.beginPath(); ctx.arc(bx,by,b.r0,0,Math.PI*2); ctx.fillStyle=fill; ctx.fill();
+  });
+  wave.phase+=wave.speed; const waveY=wave.yBase*H-scrollY*0.15;
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(0,waveY+Math.sin(wave.phase)*wave.amp);
+  for(let x=1;x<=W;x+=2) ctx.lineTo(x,waveY+Math.sin(x*wave.freq+wave.phase)*wave.amp);
+  const wg=ctx.createLinearGradient(0,0,W,0);
+  wg.addColorStop(0,'rgba(235,150,180,0)'); wg.addColorStop(0.15,'rgba(225,140,170,0.45)');
+  wg.addColorStop(0.5,'rgba(210,125,160,0.6)'); wg.addColorStop(0.85,'rgba(225,140,170,0.45)');
+  wg.addColorStop(1,'rgba(235,150,180,0)'); ctx.strokeStyle=wg; ctx.lineWidth=1.5; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0,waveY+24+Math.sin(wave.phase*0.8+1.2)*(wave.amp*0.5));
+  for(let x=1;x<=W;x+=2) ctx.lineTo(x,waveY+24+Math.sin(x*wave.freq*0.85+wave.phase*0.8+1.2)*(wave.amp*0.5));
+  const wg2=ctx.createLinearGradient(0,0,W,0);
+  wg2.addColorStop(0,'rgba(180,215,175,0)'); wg2.addColorStop(0.2,'rgba(165,205,160,0.3)');
+  wg2.addColorStop(0.5,'rgba(155,200,150,0.4)'); wg2.addColorStop(0.8,'rgba(165,205,160,0.3)');
+  wg2.addColorStop(1,'rgba(180,215,175,0)'); ctx.strokeStyle=wg2; ctx.lineWidth=1.2; ctx.stroke();
+  ctx.restore();
+  if(mouse.x>0){
+    const mg=ctx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,200);
+    mg.addColorStop(0,'rgba(250,185,210,0.22)'); mg.addColorStop(0.5,'rgba(250,185,210,0.08)');
+    mg.addColorStop(1,'rgba(250,185,210,0)'); ctx.fillStyle=mg;
+    ctx.beginPath(); ctx.arc(mouse.x,mouse.y,200,0,Math.PI*2); ctx.fill();
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+    /* ── HAMBURGER MENU ── */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+    document.addEventListener('click', e => {
+      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      }
+    });
+  </script>
+<script src="gleam.js"></script>
+
+<script>
+/* lazy-load videos: only download when scrolled near */
+(function(){var v=document.querySelectorAll('video[data-src]');if(!('IntersectionObserver' in window)){v.forEach(function(e){e.src=e.dataset.src});return}
+var o=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var e=en.target;e.src=e.dataset.src;e.removeAttribute('data-src');e.load();var p=e.play&&e.play();if(p&&p.catch)p.catch(function(){});o.unobserve(e)}})},{rootMargin:'300px 0px'});v.forEach(function(e){o.observe(e)})})();
+</script>
+</body>
+</html>

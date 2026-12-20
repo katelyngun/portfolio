@@ -1081,7 +1081,11 @@
         object-position: center top;
       }
     }
-  </style>
+      /* Depop card: phone frame around raw screens */
+    .phone-mockup.framed{background:#1c1c1e;border:none;padding:4px;border-radius:20px;box-shadow:0 10px 26px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.12)}
+    .phone-mockup.framed img{border-radius:16px;object-fit:cover;object-position:top}
+    .phone-mockup.framed::after{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:30%;height:7px;border-radius:999px;background:#1c1c1e;z-index:2}
+</style>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     /* ── SITE HEADINGS: Outfit (matches home) ── */
@@ -1326,6 +1330,52 @@
 
   <div class="projects">
 
+    <!-- DEPOP -->
+
+    <a
+      href="depop.html"
+      class="project-card"
+    >
+
+      <div class="card-media">
+
+        <div class="phone-stack">
+
+          <div class="phone-mockup framed left">
+            <img src="depop/filters-screen.png" alt="" />
+          </div>
+
+          <div class="phone-mockup framed main">
+            <img src="depop/iso-screen.png" alt="" />
+          </div>
+
+          <div class="phone-mockup framed right">
+            <img src="depop/shipping-screen.png" alt="" />
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="card-text">
+
+        <h2 class="card-title">
+          Depop
+        </h2>
+
+        <p class="card-subtitle">
+          Marketplace feature design
+        </p>
+
+        <span class="btn-case">
+          View Case Study
+        </span>
+
+      </div>
+
+    </a>
+
+
     <!-- FADS WEBSITE -->
 
     <a
@@ -1455,67 +1505,6 @@
 
         <p class="card-subtitle">
           Queer media platform
-        </p>
-
-        <span class="btn-case">
-          View Case Study
-        </span>
-
-      </div>
-
-    </a>
-
-
-    <!-- UC DAVIS MOBILE REDESIGN -->
-
-    <a
-      href="ucdavismobileredesign.html"
-      class="project-card"
-    >
-
-      <div class="card-media">
-
-        <div class="phone-stack">
-
-          <div class="phone-mockup left">
-
-            <img
-              src="ucdavisapp/hifi3.png"
-              alt=""
-            />
-
-          </div>
-
-          <div class="phone-mockup main">
-
-            <img
-              src="ucdavisapp/hifi1.png"
-              alt=""
-            />
-
-          </div>
-
-          <div class="phone-mockup right">
-
-            <img
-              src="ucdavisapp/hifi5.png"
-              alt=""
-            />
-
-          </div>
-
-        </div>
-
-      </div>
-
-      <div class="card-text">
-
-        <h2 class="card-title">
-          UC Davis Mobile Redesign
-        </h2>
-
-        <p class="card-subtitle">
-          Campus app redesign
         </p>
 
         <span class="btn-case">

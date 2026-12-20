@@ -416,7 +416,7 @@
     /* spacing + key changes intro */
     .kc-intro { text-align: left; margin: 8px 0 56px; }
     .kc-title { font-family: 'Outfit', sans-serif; font-weight: 400; font-size: clamp(1.9rem, 3.4vw, 2.6rem); color: var(--text-dark); line-height: 1.2; }
-    .kc-sub { margin-top: 12px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px;
+    .kc-sub { margin-top: 4px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px;
       background: linear-gradient(135deg, rgba(255,255,255,0.65), rgba(252,235,245,0.30));
       border: 1px solid rgba(255,255,255,0.75); box-shadow: 0 4px 20px rgba(210,140,170,0.12); color: var(--text-mid); font-size: 0.9rem; letter-spacing: 0.03em; }
     .kc-sub::before { content: "\2194"; font-size: 1rem; }
@@ -593,6 +593,62 @@
     .kc-section .caption { text-align: center; font-size: 0.85rem; letter-spacing: 0.02em; margin-top: 14px; margin-bottom: 88px !important; }
     .kc-section .walk > :last-child, .kc-section .walk > :last-child .caption { margin-bottom: 0 !important; }
   </style>
+  <style>
+    /* hero layout matched to depop.html */
+    .hero{align-items:center!important}
+    .hero-left{display:flex;flex-direction:column;justify-content:center;padding-bottom:14px}
+    .hero-subtitle{font-size:1.12rem!important;color:#9a8a90!important;font-weight:300!important;margin-top:10px!important;text-wrap:balance}
+    .hero-left .meta-row{margin-top:71px!important}
+    .hero + .divider{margin-top:40px!important}
+    .hero-left .meta-row{flex-wrap:nowrap!important;gap:20px 40px!important}
+  </style>
+  <style>
+    /* styling + spacing matched to depop / fads */
+    section{margin-bottom:112px!important}
+    .divider + section{margin-top:112px!important}
+    .hero + .divider + section{margin-top:80px!important}
+    .divider-tight{margin-top:0!important;margin-bottom:0!important}
+    .ps-grid{margin-top:56px!important}
+    .feat-head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:18px;margin-bottom:18px}
+    .feat-head .feat-num{color:var(--accent);font-family:'Outfit',sans-serif;font-weight:400;font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.15;margin:0}
+    .feat-title{font-family:'Outfit',sans-serif!important;font-weight:400!important;font-size:clamp(1.9rem,3.4vw,2.6rem);color:var(--text-dark,#3a2530);line-height:1.15;letter-spacing:-0.01em;margin:0}
+    .kc-intro{margin-bottom:96px!important}
+    .walk .body-text + *{margin-top:32px!important}
+    .caption,.side-shot figcaption{margin-top:20px!important;font-size:.95rem!important;font-weight:400!important;color:var(--accent)!important;letter-spacing:.06em!important;line-height:1.55!important;text-align:center!important;text-wrap:balance}
+    .clip-title{margin-top:24px!important;font-size:.95rem!important;font-weight:400!important;color:var(--accent)!important;letter-spacing:.06em!important;text-align:center;margin-bottom:8px!important}
+    .clip-text{font-size:.9rem!important;color:var(--text-mid)!important;line-height:1.75!important;text-align:center;text-wrap:pretty;padding:0 8px}
+    .two-col,.clip-grid{gap:56px!important;margin-top:40px!important}
+  </style>
+  <style>
+    .hero-right{flex:0 0 400px!important}
+    .hero .live-view{aspect-ratio:400/346!important}
+    .hero-subtitle{white-space:nowrap;letter-spacing:-.005em}
+    @media(max-width:900px){.hero-subtitle{white-space:normal}}
+    .hero-left .meta-row{flex-wrap:nowrap!important;gap:20px 64px!important}
+    .hero-left .meta-text{white-space:nowrap}
+    .kc-insight{text-wrap:balance}
+  </style>
+  <style>
+    .kc-head{margin:0 0 14px!important}
+    .kc-insight{margin:0!important;white-space:nowrap}
+    @media(max-width:760px){.kc-insight{white-space:normal}}
+  </style>
+  <style>
+    .kc-intro{margin-bottom:40px!important}
+    .kc-sub{margin-top:0!important}
+  </style>
+  <style>
+    .kc-section{margin-top:80px!important}
+    .kc-section .walk{margin-top:176px!important}
+    .kc-intro + .walk{margin-top:0!important}
+    .walk .body-text + *{margin-top:48px!important}
+    .caption{margin-bottom:88px!important}
+    .walk > .caption:last-child,.walk .caption:last-child{margin-bottom:0!important}
+    .ba-with-side + .ba,.caption + .ba,.caption + .two-col{margin-top:0!important}
+  </style>
+  <style>
+    .site-card{margin-top:48px!important}
+  </style>
   <link rel="stylesheet" href="gleam.css" />
 </head>
 <body>
@@ -626,9 +682,13 @@
   <!-- HERO -->
   <div class="hero">
     <div class="hero-left">
-      <p class="hero-eyebrow">Case Study</p>
+      
       <h1 class="hero-title">K-Beauty Makeup</h1>
       <p class="hero-subtitle">Redesigning a beauty store so shoppers find what they want</p>
+      <div class="meta-row">
+      <div><p class="meta-label">Role</p><p class="meta-text">Web Designer + Developer</p></div>
+      <div><p class="meta-label">Tools</p><p class="meta-text">Shopify, HTML, CSS, JavaScript</p></div>
+    </div>
     </div>
     <div class="hero-right">
       <a class="live-hero" href="https://www.kbeautymakeup.com/" target="_blank" rel="noopener" aria-label="Open the live K-Beauty Makeup website">
@@ -638,45 +698,37 @@
     </div>
   </div>
 
-  <div class="meta-row">
-    <div><p class="meta-label">Role</p><p class="meta-text">Web Designer + Developer</p></div>
-    <div><p class="meta-label">Tools</p><p class="meta-text">Shopify, HTML, CSS, JavaScript</p></div>
-  </div>
-
   <div class="divider"></div>
 
   <!-- OVERVIEW -->
   <section>
     <p class="section-label">Overview</p>
-    <p class="body-text">
-      K-Beauty Makeup is a Shopify store for Korean makeup and skincare. I renovated the site through its code with one big idea in mind: a store that feels fresh, modern, and effortless to shop. Clear navigation and a clean UI help shoppers find what they want faster, which makes for a better experience and more purchases for the business.
-    </p>
+    <p class="body-text">K-Beauty Makeup is a Shopify store for Korean makeup and skincare. I redesigned and recoded the site, from its navigation and homepage to its brand pages, and added two new pages for deals and beauty tools.</p>
     <div class="ps-grid">
       <div class="ps-card">
         <p class="ps-label">Problem</p>
-        <p class="ps-text">The site felt dated and hard to navigate. When shoppers can't easily find products, they leave, and the business loses sales.</p>
+        <p class="ps-text">Shoppers got lost in a dated, cluttered site and left before buying, costing the store sales.</p>
       </div>
       <div class="ps-card">
         <p class="ps-label">Solution</p>
-        <p class="ps-text">A clean, modern UI with intuitive navigation that creates a concise shopping experience, guiding shoppers from browsing to checkout and encouraging purchases.</p>
+        <p class="ps-text">A clean, modern UI with clear navigation that turns more browsing into buying.</p>
       </div>
     </div>
   </section>
 
-  <div class="divider divider-tight"></div>
+  <div class="divider"></div>
 
   <!-- KEY CHANGES -->
   <section class="kc-section">
     <div class="kc-intro">
-      <h2 class="kc-title">Key Changes</h2>
-      <p class="body-text kc-insight">Shoppers were getting lost before they ever reached a product, so every change shortens the path from landing to checkout.</p>
+      
       <p class="kc-sub">Drag each slider to compare before and after</p>
     </div>
 
     <!-- 01 HEADER + NAVIGATION -->
     <div class="walk">
-      <div class="walk-head"><span class="walk-num">01</span><h3 class="walk-title">Header + Navigation</h3></div>
-      <p class="body-text">Two nav bars and uneven spacing split shoppers' attention. I merged them into one clear bar and tucked Why K-Beauty, About Us, and FAQ under a single About dropdown, so product categories come first.</p>
+      <div class="feat-head"><p class="feat-num">01</p><h3 class="feat-title">Header + Navigation</h3></div>
+      <p class="body-text">Two nav bars, uneven spacing, and too many buttons split shoppers' attention. I merged them into one clear bar, fixed the spacing, and trimmed the nav buttons so navigation feels clearer.</p>
       <div class="ba-with-side">
         <div>
         <div class="ba" style="--pos:50%">
@@ -700,7 +752,7 @@
 
     <!-- 02 MOBILE -->
     <div class="walk">
-      <div class="walk-head"><span class="walk-num">02</span><h3 class="walk-title">Mobile Navigation</h3></div>
+      <div class="feat-head"><p class="feat-num">02</p><h3 class="feat-title">Mobile Navigation</h3></div>
       <p class="body-text">Tapping a category on mobile jumped straight to a page of subsections, with no way to see the whole category. I rebuilt the menu with dropdowns so shoppers can do both without losing their place.</p>
       <div class="nav-compare">
         <div>
@@ -722,7 +774,7 @@
 
     <!-- 03 HOMEPAGE SECTIONS -->
     <div class="walk">
-      <div class="walk-head"><span class="walk-num">03</span><h3 class="walk-title">Homepage Sections</h3></div>
+      <div class="feat-head"><p class="feat-num">03</p><h3 class="feat-title">Homepage Sections</h3></div>
       <p class="body-text">Shoppers had to click into products just to see prices, so prices and add-to-cart buttons are now visible right away, and Shop All leads to the new Deals page. The homepage also felt empty, so I added two sections to help shoppers discover more.</p>
       <div class="ba" style="--pos:50%">
         <img class="ba-img" src="kbeauty/sales-after.jpg" alt="Sales section, after" loading="lazy" />
@@ -739,7 +791,7 @@
 
     <!-- 04 BRAND + CONTENT PAGES -->
     <div class="walk">
-      <div class="walk-head"><span class="walk-num">04</span><h3 class="walk-title">Brands</h3></div>
+      <div class="feat-head"><p class="feat-num">04</p><h3 class="feat-title">Brands</h3></div>
       <p class="body-text">The old Brands page was nearly empty, browsing meant scrolling a giant dropdown of every brand, and Popular/Vegan Brands led to product pages instead of brands. Since many shoppers come looking for a specific brand, there's now a dedicated Brands page with a searchable A–Z catalogue.</p>
       <div class="ba" style="--pos:50%">
         <img class="ba-img" src="kbeauty/brands-page-after.jpg" alt="Brands page, after" loading="lazy" />
@@ -763,17 +815,14 @@
       </div>
       <p class="caption">Popular + Vegan Brands now lead to brand catalogues, not product pages</p>
     </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- NEW ADDITIONS -->
-  <section>
-    <p class="section-label">New Pages</p>
-    <p class="body-text">Pages that didn't exist before.</p>
-    <div class="clip-grid">
-      <div><img class="clip-shot" src="kbeauty/deals-page.jpg" alt="Deals page" loading="lazy" /><p class="clip-title">Deals</p><p class="clip-text">Every sale item in one place, which didn't exist before.</p></div>
-      <div><img class="clip-shot" src="kbeauty/beauty-tools-page.jpg" alt="Beauty Tools page" loading="lazy" /><p class="clip-title">Beauty Tools</p><p class="clip-text">Brushes and devices fit no existing category, so they were only findable by searching their names. Now they have their own page.</p></div>
+    <!-- 05 NEW PAGES -->
+    <div class="walk">
+      <div class="feat-head"><p class="feat-num">05</p><h3 class="feat-title">New Pages</h3></div>
+      <p class="body-text">New pages that help shoppers find what they need.</p>
+      <div class="clip-grid">
+      <div><img class="clip-shot" src="kbeauty/deals-page.jpg" alt="Deals page" loading="lazy" /><p class="clip-title">Deals</p><p class="clip-text">Every sale item across the store, gathered in one place.</p></div>
+      <div><img class="clip-shot" src="kbeauty/beauty-tools-page.jpg" alt="Beauty Tools page" loading="lazy" /><p class="clip-title">Beauty Tools</p><p class="clip-text">A page for brushes and devices that fit no other category.</p></div>
+    </div>
     </div>
   </section>
 

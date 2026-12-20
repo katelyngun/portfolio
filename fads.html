@@ -526,6 +526,58 @@
     /* fallback scale for browsers without unit division */
     addEventListener('load',()=>{const f=document.querySelector('.live-frame');if(!f)return;const fit=()=>{f.querySelector('iframe').style.transform='scale('+f.clientWidth/1440+')'};fit();addEventListener('resize',fit);});
   </script>
+  <style>
+    /* hero layout matched to depop.html */
+    .hero{align-items:center!important}
+    .hero-left{display:flex;flex-direction:column;justify-content:center;padding-bottom:14px}
+    .hero-subtitle{font-size:1.12rem!important;color:#9a8a90!important;font-weight:300!important;margin-top:10px!important;text-wrap:balance}
+    .hero-left .meta-row{margin-top:71px!important}
+    .hero + .divider{margin-top:40px!important}
+  </style>
+  <style>
+    /* body styling matched to depop.html */
+    .ps-plain .ps-card{background:none!important;border:none!important;box-shadow:none!important;padding:0!important;backdrop-filter:none!important}
+    .ps-plain{gap:56px!important}
+    .flist{display:grid;gap:18px;margin-top:22px;padding-left:16px;border-left:2px solid rgba(232,160,180,.6)}
+    .goal-list .body-text{margin:0!important}
+    .g-n{color:var(--accent)} .g-t{color:var(--text-dark,#3a2530)}
+    .goal-list .g-d{color:var(--text-mid)!important;font-size:.95rem!important}
+    .feat-head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:18px;margin-bottom:14px}
+    .feat-head .feat-num{color:var(--accent);font-family:'Outfit',sans-serif;font-weight:400;font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.15;margin:0}
+    .feat-title{font-family:'Outfit',sans-serif!important;font-weight:400!important;font-size:clamp(1.9rem,3.4vw,2.6rem);color:var(--text-dark,#3a2530);line-height:1.15;letter-spacing:-0.01em;margin:0}
+    section > .section-label + .walk{margin-top:48px!important}
+    .build-item figcaption.cap{margin-top:20px!important;text-align:center}
+    .cap-t{font-size:.95rem;color:var(--accent);letter-spacing:.06em;margin:0 0 6px;text-wrap:balance}
+    .cap-d{font-size:.9rem;color:var(--text-mid);line-height:1.55;margin:0 auto;max-width:420px;text-wrap:balance}
+  </style>
+  <style>
+    .hero-subtitle{white-space:nowrap;letter-spacing:-.005em;text-wrap:nowrap}
+    @media(max-width:900px){.hero-subtitle{white-space:normal;text-wrap:balance}}
+    .hero-right{flex:0 0 400px!important}
+  </style>
+  <style>
+    /* spacing matched to depop */
+    section{margin-bottom:112px!important}
+    .divider + section{margin-top:112px!important}
+    .hero + .divider + section{margin-top:80px!important}
+    .ps-grid{margin-top:56px!important}
+    .before-block{margin-top:72px!important}
+    .before-grid{margin-top:32px!important}
+    .goal-list{gap:28px!important;margin-top:28px!important}
+    .goal-list .g-d{margin-top:4px!important}
+    .build-grid{gap:56px!important;margin-top:32px!important}
+    .build-item figcaption.cap{margin-top:28px!important}
+    .cap-t{margin-bottom:10px!important}
+    .cap-d{line-height:1.75!important;max-width:380px!important}
+    .feat-head{margin-bottom:18px!important}
+    .walk .site-embed{margin-top:32px!important}
+  </style>
+  <style>
+    .goal-list > div > .body-text:first-child{font-family:'Outfit',sans-serif;font-size:1.2rem!important;line-height:1.4!important}
+    .goal-list .g-n{margin-right:6px}
+    .goal-list .g-d{margin-top:6px!important;font-size:1rem!important}
+    .cap-d{max-width:none!important;text-wrap:pretty!important;padding:0 8px}
+  </style>
   <link rel="stylesheet" href="gleam.css" />
 </head>
 <body>
@@ -559,9 +611,13 @@
   <!-- HERO -->
   <div class="hero">
     <div class="hero-left">
-      <p class="hero-eyebrow">Case Study</p>
+      
       <h1 class="hero-title">FADS</h1>
       <p class="hero-subtitle">All of FADS’ info and creative identity in one place</p>
+      <div class="meta-row">
+      <div><p class="meta-label">Role</p><p class="meta-text">Co-Web Designer + Developer</p></div>
+      <div><p class="meta-label">Tools</p><p class="meta-text">Figma, Framer</p></div>
+    </div>
     </div>
     <div class="hero-right">
       <a class="live-hero" href="https://fadsatucdavis.framer.website/" target="_blank" rel="noopener" aria-label="Open the live FADS website">
@@ -569,11 +625,6 @@
         <div class="live-view live-frame"><iframe src="https://fadsatucdavis.framer.website/" title="FADS homepage" loading="lazy" tabindex="-1" scrolling="no"></iframe></div>
       </a>
     </div>
-  </div>
-
-  <div class="meta-row">
-    <div><p class="meta-label">Role</p><p class="meta-text">Co-Web Designer + Developer</p></div>
-    <div><p class="meta-label">Tools</p><p class="meta-text">Figma, Framer</p></div>
   </div>
 
   <div class="divider"></div>
@@ -598,7 +649,7 @@
 
     <div class="before-block">
       <p class="section-label">Before</p>
-      <p class="body-text">FADS already had a website, but it had been abandoned and untouched for years. Almost no one knew it existed, and it no longer reflected the club's identity, community, or opportunities.</p>
+      <p class="body-text">FADS had an old website, but it had been abandoned for years and no longer reflected the club.</p>
       <div class="before-grid">
         <img src="fads/old-home.webp" alt="Old FADS website homepage" loading="lazy" />
         <img src="fads/old-fashion-show.webp" alt="Old FADS website fashion show page" loading="lazy" />
@@ -612,28 +663,13 @@
   <!-- GOALS -->
   <section>
     <p class="section-label">Goals</p>
-    <div class="goal-grid">
-      <div class="ps-card">
-        <p class="goal-num">01</p>
-        <p class="goal-title">Put everything in one place</p>
-        <p class="ps-text">All club info and events in one place, without searching across multiple sources.</p>
-      </div>
-      <div class="ps-card">
-        <p class="goal-num">02</p>
-        <p class="goal-title">Make getting involved easy</p>
-        <p class="ps-text">Clear paths for students to join, attend events, or reach out.</p>
-      </div>
-      <div class="ps-card">
-        <p class="goal-num">03</p>
-        <p class="goal-title">Show who we are</p>
-        <p class="ps-text">Showcase our club's creative spirit and playful, fashion-forward personality.</p>
-      </div>
-      <div class="ps-card">
-        <p class="goal-num">04</p>
-        <p class="goal-title">Grow our reach</p>
-        <p class="ps-text">Show brands and creatives what FADS is about, opening doors to collaboration and growth.</p>
-      </div>
+    <div class="flist goal-list">
+      <div><p class="body-text"><span class="g-n">01</span> <span class="g-t">Put everything in one place</span></p><p class="body-text g-d">All club info and events in one place, without searching across multiple sources.</p></div>
+      <div><p class="body-text"><span class="g-n">02</span> <span class="g-t">Make getting involved easy</span></p><p class="body-text g-d">Clear paths for students to join, attend events, or reach out.</p></div>
+      <div><p class="body-text"><span class="g-n">03</span> <span class="g-t">Show who we are</span></p><p class="body-text g-d">Showcase our club's creative spirit and playful, fashion-forward personality.</p></div>
+      <div><p class="body-text"><span class="g-n">04</span> <span class="g-t">Grow our reach</span></p><p class="body-text g-d">Show brands and creatives what FADS is about, opening doors to collaboration and growth.</p></div>
     </div>
+  
   </section>
 
   <div class="divider"></div>
@@ -644,19 +680,11 @@
     <div class="build-grid">
       <figure class="build-item">
         <img src="fads/design-guide-snapshot.png" alt="FADS design guide: colors, typography, and buttons" loading="lazy" />
-        <figcaption>
-          <p class="goal-num">Goals 03 + 04</p>
-          <p class="goal-title">Clean, editorial look</p>
-          <p class="ps-text">Inspired by fashion magazines, with issue bars, big serif titles, and numbered sections, all kept clean and easy to read.</p>
-        </figcaption>
+        <figcaption class="cap"><p class="cap-t">Clean, editorial look</p><p class="cap-d">Inspired by fashion magazines, with issue bars, big serif titles, and numbered sections, all kept clean and easy to read.</p></figcaption>
       </figure>
       <figure class="build-item">
         <video class="kdd-video" data-src="fads/board-interaction.mp4" preload="none" autoplay muted loop playsinline aria-label="Interactive board member cards on the FADS site"></video>
-        <figcaption>
-          <p class="goal-num">Goal 02</p>
-          <p class="goal-title">Gamified interactivity</p>
-          <p class="ps-text">Inspired by fashion games, playful interactions across the site make exploring FADS fun and joining feel exciting.</p>
-        </figcaption>
+        <figcaption class="cap"><p class="cap-t">Gamified interactivity</p><p class="cap-d">Inspired by fashion games, playful interactions across the site make exploring FADS fun and joining feel exciting.</p></figcaption>
       </figure>
     </div>
   </section>
@@ -665,10 +693,9 @@
   <!-- FINAL PRODUCT -->
   <section>
     <p class="section-label">Final Product</p>
-    <h2 class="kc-title">Explore the Live Site</h2>
 
     <div class="walk">
-      <div class="walk-head"><span class="walk-num">01</span><h3 class="walk-title">Homepage</h3></div>
+      <div class="feat-head"><p class="feat-num">01</p><h3 class="feat-title">Homepage</h3></div>
       <p class="body-text">A first look at what FADS is, what we do, and how to get involved, with our creativity on display from the first scroll.</p>
       <div class="site-embed" data-src="https://fadsatucdavis.framer.website/">
         <div class="embed-bar"><span class="dots"><i></i><i></i><i></i></span><span class="embed-url">fadsatucdavis.framer.website/</span><a class="embed-open" href="https://fadsatucdavis.framer.website/" target="_blank" rel="noopener">Open ↗</a></div>
@@ -676,7 +703,7 @@
       </div>
     </div>
     <div class="walk">
-      <div class="walk-head"><span class="walk-num">02</span><h3 class="walk-title">Fashion Show</h3></div>
+      <div class="feat-head"><p class="feat-num">02</p><h3 class="feat-title">Fashion Show</h3></div>
       <p class="body-text">An overview of our annual fashion show, with an exhibit of looks from the runway.</p>
       <div class="site-embed" data-src="https://fadsatucdavis.framer.website/fashionshow">
         <div class="embed-bar"><span class="dots"><i></i><i></i><i></i></span><span class="embed-url">fadsatucdavis.framer.website/fashionshow</span><a class="embed-open" href="https://fadsatucdavis.framer.website/fashionshow" target="_blank" rel="noopener">Open ↗</a></div>
@@ -684,7 +711,7 @@
       </div>
     </div>
     <div class="walk">
-      <div class="walk-head"><span class="walk-num">03</span><h3 class="walk-title">Get Involved</h3></div>
+      <div class="feat-head"><p class="feat-num">03</p><h3 class="feat-title">Get Involved</h3></div>
       <p class="body-text">Every upcoming event in one place, so students can easily jump in. It also shows what we do week to week, beyond the magazine, show, and cohort.</p>
       <div class="site-embed" data-src="https://fadsatucdavis.framer.website/events">
         <div class="embed-bar"><span class="dots"><i></i><i></i><i></i></span><span class="embed-url">fadsatucdavis.framer.website/events</span><a class="embed-open" href="https://fadsatucdavis.framer.website/events" target="_blank" rel="noopener">Open ↗</a></div>
@@ -692,7 +719,7 @@
       </div>
     </div>
     <div class="walk">
-      <div class="walk-head"><span class="walk-num">04</span><h3 class="walk-title">Magazine</h3></div>
+      <div class="feat-head"><p class="feat-num">04</p><h3 class="feat-title">Magazine</h3></div>
       <p class="body-text">What goes into the FADS magazine and how to contribute, with past issues coming soon.</p>
       <div class="site-embed" data-src="https://fadsatucdavis.framer.website/magazine">
         <div class="embed-bar"><span class="dots"><i></i><i></i><i></i></span><span class="embed-url">fadsatucdavis.framer.website/magazine</span><a class="embed-open" href="https://fadsatucdavis.framer.website/magazine" target="_blank" rel="noopener">Open ↗</a></div>
@@ -700,7 +727,7 @@
       </div>
     </div>
     <div class="walk">
-      <div class="walk-head"><span class="walk-num">05</span><h3 class="walk-title">About</h3></div>
+      <div class="feat-head"><p class="feat-num">05</p><h3 class="feat-title">About</h3></div>
       <p class="body-text">Who we are, what FADS does, and why it matters, with an easy way to get in touch for students and collaborators alike.</p>
       <div class="site-embed" data-src="https://fadsatucdavis.framer.website/about">
         <div class="embed-bar"><span class="dots"><i></i><i></i><i></i></span><span class="embed-url">fadsatucdavis.framer.website/about</span><a class="embed-open" href="https://fadsatucdavis.framer.website/about" target="_blank" rel="noopener">Open ↗</a></div>
@@ -717,11 +744,11 @@
     <div class="build-grid">
       <figure class="build-item">
         <img src="fads/building-board.webp" alt="FADS Meet the Board page in progress: a board member player card" loading="lazy" />
-        <figcaption><strong>Meet the Board</strong>A "choose your character" game style intro to the FADS board.</figcaption>
+        <figcaption class="cap"><p class="cap-t">Meet the Board</p><p class="cap-d">A "choose your character" game style intro to the FADS board.</p></figcaption>
       </figure>
       <figure class="build-item">
         <img src="fads/building-editorials.webp" alt="FADS Editorials page in progress: The Archive grid of past shoots">
-        <figcaption><strong>Editorials</strong>An exhibition of all the editorials in FADS.</figcaption>
+        <figcaption class="cap"><p class="cap-t">Editorials</p><p class="cap-d">An exhibition of all the editorials in FADS.</p></figcaption>
       </figure>
     </div>
   </section>
