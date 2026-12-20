@@ -543,6 +543,36 @@
     html{scroll-behavior:smooth}
     #f2 .body-text{text-wrap:pretty!important}
   </style>
+  <style>
+    /* ── PHONE LAYOUT FIXES (mobile only) ── */
+    @media (max-width: 760px) {
+      .hero{gap:32px!important;padding-top:96px!important}
+      .hero-right{flex:none!important;width:100%!important;max-width:100%!important}
+      .hero-left{padding-bottom:0!important}
+      .hero-subtitle{white-space:normal!important;text-wrap:balance!important}
+      .hero-left .meta-row{margin-top:28px!important;flex-wrap:wrap!important;gap:14px 40px!important}
+      .hero-left .meta-text{white-space:normal!important}
+      .hero + .divider{margin-top:40px!important}
+      section{margin-bottom:64px!important}
+      .divider + section{margin-top:64px!important}
+      .feat-head .feat-num,.feat-title{font-size:1.75rem!important}
+      .feat-head{column-gap:12px!important}
+      .live-bar{gap:8px!important;padding:8px 10px!important}
+      .live-bar .dots{display:none!important}
+      .live-url{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .hero .live-view{aspect-ratio:16/11!important}
+      .ps-grid{grid-template-columns:1fr!important;gap:16px!important}
+    }
+    @media (max-width: 760px) {
+      .dp-mock{width:100%!important;flex:none!important;height:300px!important}
+      .trio,.iso-row.two{grid-template-columns:1fr!important}
+      .trio{gap:14px!important}
+      .feat-sec{padding:16px 0!important}
+      .iso-row{margin:40px 0 48px!important;gap:56px!important}
+      .feat-split{gap:40px!important}
+      .insights{margin-top:48px!important}
+    }
+  </style>
 </head>
 <body>
 <canvas id="bg-canvas"></canvas>

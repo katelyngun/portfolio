@@ -1109,7 +1109,7 @@
     .project-card:hover .laptop-screen img.scroll-thumb { animation-play-state: paused; }
     @keyframes thumbPan { 0%, 8% { transform: translateY(0); } 92%, 100% { transform: translateY(calc(-100% + 100cqh)); } }
     @media (prefers-reduced-motion: reduce) { img.scroll-thumb { animation: none !important; } }
-    .coming-soon-card .cover-img-wrap img.laptop-frame { max-height: none !important; height: auto !important; }
+    .coming-soon-card .cover-img-wrap img.laptop-frame, .coming-soon-card .cover-img-wrap img.scroll-thumb { max-height: none !important; height: auto !important; }
   </style>
   <style>
     /* ── SQUARE CARD GRID: 2 per row ── */
@@ -1220,6 +1220,12 @@
   <link rel="stylesheet" href="gleam.css" />
   <style>
     .page-sub { margin-top: 12px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent, #c07090); }
+  </style>
+  <style>
+    @media (max-width: 800px) {
+      .project-card .card-media{padding-top:12px}
+      .laptop-mock{max-width:88%!important}
+    }
   </style>
 </head>
 
