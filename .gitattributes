@@ -4,3 +4,4 @@
 pridentity/*.mp4 !filter !diff !merge
 ucdavisapp/*.mp4 !filter !diff !merge
 fads/board-interaction.mp4 !filter !diff !merge
+depop/videos/*.mp4 !filter !diff !merge
